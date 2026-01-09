@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Expense Tracker</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+<div class="app">
+    <header>
+        <h1>Smart Expense Tracker</h1>
+        <p>Manage & analyze your spending</p>
+    </header>
+
+    <!-- Summary Cards -->
+    <section class="summary">
+        <div class="card">
+            <h3>Total Expenses</h3>
+            <p>₹<span id="total">0</span></p>
+        </div>
+        <div class="card">
+            <h3>Highest Category</h3>
+            <p id="highest">-</p>
+        </div>
+    </section>
+
+    <!-- Expense Form -->
+    <section class="form-section">
+        <h2>Add Expense</h2>
+        <form id="expenseForm">
+            <input type="text" id="title" placeholder="Expense Title" required>
+            <input type="number" id="amount" placeholder="Amount" required>
+
+            <select id="category">
+                <option>Food</option>
+                <option>Travel</option>
+                <option>Shopping</option>
+                <option>Bills</option>
+                <option>Others</option>
+            </select>
+
+            <input type="date" id="date" required>
+            <button type="submit">Add Expense</button>
+        </form>
+    </section>
+
+    <!-- Expense List -->
+    <section class="list">
+        <h2>Expense History</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Amount</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="expenseList"></tbody>
+        </table>
+    </section>
+
+    <!-- Chart -->
+    <section class="chart">
+        <h2>Category Analysis</h2>
+        <canvas id="expenseChart"></canvas>
+    </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
